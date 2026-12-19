@@ -276,7 +276,7 @@ main > section { counter-increment: sec; padding: clamp(72px, 10vw, 128px) 0; bo
 @media (max-width: 580px) { .pipeline { padding: 24px 18px; } }
 
 /* ---------- Side projects ---------- */
-.ptypes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.ptypes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
 @media (max-width: 900px) { .ptypes { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 580px) { .ptype { padding: 0 20px 8px; } }
 .ptype { background: var(--surface); border-radius: 20px; padding: 4px 28px 12px; }
@@ -453,6 +453,24 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
 .ptype { box-shadow: inset 0 4px 0 var(--c); }
 .ptype-head .count, .proj .state { color: var(--c); }
 
+/* Mobile apps */
+.apps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
+@media (max-width: 900px) { .apps { grid-template-columns: minmax(0, 1fr); max-width: 460px; } }
+.app { background: var(--surface); border-radius: 20px; overflow: hidden; box-shadow: inset 0 4px 0 var(--c); }
+.app-shot { padding: 28px 28px 0; background: var(--surface-2); height: 340px; overflow: hidden; }
+.app-shot img { display: block; width: 100%; height: auto; border-radius: 22px 22px 0 0; border: 1px solid var(--border); border-bottom: 0; }
+.app-body { padding: 22px 28px 12px; }
+@media (max-width: 580px) { .app-shot { padding: 24px 20px 0; } .app-body { padding: 20px 20px 8px; } }
+.app-head { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+.app-icon { width: 56px; height: 56px; border-radius: 14px; flex: none; }
+.app-head h3 { margin: 0; font-size: 22px; letter-spacing: -0.02em; }
+.app-head h3 a { text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 4px; text-decoration-thickness: 2px; }
+.app-head h3 a:hover { text-decoration-color: var(--accent); }
+.app .state { display: block; font-size: 14px; color: var(--c); }
+.app p { margin: 0 0 14px; font-size: 17px; color: var(--muted); }
+.app .chips { margin-bottom: 16px; }
+.app .more { margin: 0 0 16px; font-size: 15px; }
+
 /* Open source and stack */
 .big-number { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .bar i { background: var(--grad); }
@@ -499,7 +517,7 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
 @keyframes riseScale { from { opacity: 0; transform: translateY(28px) scale(.98); } }
 .motion .reveal { transition: none; }
 .motion .reveal.in { animation: rise .9s var(--ease-out) calc(var(--i, 0) * 90ms) backwards; }
-.motion :is(.xcard, .ptype, .panel, .pipeline, .cta, .case).reveal.in { animation-name: riseScale; }
+.motion :is(.xcard, .ptype, .app, .panel, .pipeline, .cta, .case).reveal.in { animation-name: riseScale; }
 .motion .xcard.reveal { transition: transform .25s, box-shadow .25s; }
 .motion .stat.reveal.in { animation-delay: calc(.2s + var(--i, 0) * 90ms); }
 
