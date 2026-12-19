@@ -291,6 +291,7 @@ main > section { counter-increment: sec; padding: clamp(72px, 10vw, 128px) 0; bo
 .proj h4 a:hover { text-decoration-color: var(--accent); }
 .proj .state { font-size: 14px; color: var(--subtle); white-space: nowrap; }
 .proj p { margin: 0 0 12px; font-size: 17px; color: var(--muted); }
+.proj .more { margin: -4px 0 12px; font-size: 15px; }
 
 /* ---------- Open source ---------- */
 .oss-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 72px; align-items: center; }
