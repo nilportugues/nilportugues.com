@@ -559,8 +559,8 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
 .motion .xcard.reveal { transition: transform .25s, box-shadow .25s; }
 .motion .stat.reveal.in { animation-delay: calc(.2s + var(--i, 0) * 90ms); }
 
-/* Section titles: words slide up from behind a mask */
-.motion .section-title .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .1em; margin-bottom: -.1em; }
+/* Section titles: words slide up from behind a mask. The right padding keeps the last glyph from being clipped by the negative letter-spacing. */
+.motion .section-title .w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 .1em .1em 0; margin: 0 -.1em -.1em 0; }
 .motion .section-title .w > span { display: inline-block; transform: translateY(110%); }
 .motion .in .w > span, .no-reveal .section-title .w > span {
   transform: none; transition: transform 1s var(--ease-out) calc(var(--wi) * 60ms);
