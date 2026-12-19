@@ -459,7 +459,7 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
 .app { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border); border-radius: 24px; overflow: hidden; }
 .motion .app.reveal.in { transition: transform .35s var(--ease-out), border-color .35s, box-shadow .35s; }
 .app:hover { transform: translateY(-6px); border-color: var(--c); box-shadow: 0 30px 60px -34px var(--c); }
-.app-stage { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 32px 0 20px; background: var(--surface-2); }
+.app-stage { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 32px 0 48px; background: var(--surface-2); }
 .app-stage::before, .app-stage::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; background: var(--c); filter: blur(60px); opacity: .38; }
 .app-stage::before { width: 240px; height: 240px; top: -70px; right: -60px; }
 .app-stage::after { width: 200px; height: 200px; bottom: -80px; left: -60px; opacity: .22; }
