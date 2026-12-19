@@ -113,4 +113,37 @@
     }, { threshold: 0.18 });
     targets.forEach(function (el) { io.observe(el); });
   }
+  // Mobile apps: each phone walks through its app. Before a screen changes, a tap
+  // ripple shows where you would touch in the real app (data-tap="x%,y%").
+  document.querySelectorAll('.app').forEach(function (card, n) {
+    var shots = Array.prototype.slice.call(card.querySelectorAll('.screens img'));
+    var tap = card.querySelector('.tap');
+    var label = card.querySelector('.app-label');
+    var i = 0;
+    shots[0].classList.add('on');
+    if (!motion || shots.length < 2) return;
+    function step() {
+      var cur = shots[i], next = shots[(i + 1) % shots.length], wrap = i === shots.length - 1;
+      function go() {
+        shots.forEach(function (s) { s.classList.remove('off', 'fade'); });
+        cur.classList.remove('on');
+        cur.classList.add(wrap ? 'fade' : 'off');
+        next.classList.add('on');
+        label.textContent = next.dataset.label;
+        i = (i + 1) % shots.length;
+      }
+      if (cur.dataset.tap) {
+        var xy = cur.dataset.tap.split(',');
+        tap.style.left = xy[0] + '%'; tap.style.top = xy[1] + '%';
+        tap.classList.remove('show'); void tap.offsetWidth; tap.classList.add('show');
+        setTimeout(go, 380);
+      } else go();
+    }
+    var started = false;
+    new IntersectionObserver(function (entries, io) {
+      if (!entries[0].isIntersecting || started) return;
+      started = true; io.disconnect();
+      setTimeout(function () { setInterval(step, 2800); }, 1200 + n * 1400);
+    }).observe(card);
+  });
 })();
